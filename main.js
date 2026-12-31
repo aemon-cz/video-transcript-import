@@ -43,6 +43,8 @@ const DEFAULT_SETTINGS = Object.freeze({
 const WAIT_SECS = 60; // one long poll, the most the API allows
 const MAX_WAIT_MS = 15 * 60 * 1000; // then we stop waiting; the run goes on
 const POLL_PAUSE_MS = 1000;
+const READ_TRIES = 5; // reads after the start are free, so they are repeated; the paid start never is
+const READ_PAUSE_MS = 2000;
 const MIN_CHARGE_USD = 0.05;
 const MAX_CHARGE_USD = 50;
 const UNFINISHED = new Set(['READY', 'RUNNING', 'TIMING-OUT', 'ABORTING']);
@@ -53,6 +55,16 @@ class UserError extends Error {
         super(message);
         this.name = 'UserError';
     }
+}
+
+/** The same, for an answer that leaves open what Apify did with the request. */
+function unsure(message) {
+    return Object.assign(new UserError(message), { unsure: true });
+}
+
+/** An error about a run that may cost money: its notice stays until it is clicked. */
+function aboutPaidRun(message) {
+    return Object.assign(new UserError(message), { keep: true });
 }
 
 /** Takes the token out of any text before it is shown. */
@@ -139,8 +151,9 @@ function apiError(status, bodyText, token) {
     if (status === 402) return new UserError('Apify refused the run for billing reasons (HTTP 402).' + detail);
     if (status === 403) return new UserError('Apify refused the request (HTTP 403).' + detail);
     if (status === 404) return new UserError('Apify could not find the Actor or the run (HTTP 404).' + detail);
-    if (status === 429) return new UserError('Apify is receiving too many requests. Try again in a minute.');
-    return new UserError('Apify answered HTTP ' + status + '.' + detail);
+    if (status === 429) return Object.assign(new UserError('Apify is receiving too many requests. Try again in a minute.'), { busy: true });
+    const other = 'Apify answered HTTP ' + status + '.' + detail;
+    return status >= 500 || status === 408 || !status ? unsure(other) : new UserError(other);
 }
 
 /**
@@ -163,14 +176,51 @@ async function call(request, token, method, path, body) {
     try {
         res = await request(params);
     } catch (e) {
-        throw new UserError('Could not reach api.apify.com. Check the connection and try again.');
+        throw unsure('The connection to api.apify.com failed.');
     }
     const status = Number(res && res.status);
     const text = res && typeof res.text === 'string' ? res.text : '';
     if (!(status >= 200 && status < 300)) throw apiError(status, text, token);
     const json = parseJson(text);
-    if (json === null) throw new UserError('Apify sent an answer that could not be read.');
+    if (json === null) throw unsure('Apify sent an answer that could not be read.');
     return json;
+}
+
+/**
+ * Starts the paid run, once. The request does not wait for the end of the run,
+ * so it is short. If it still fails without a clear refusal, the run may exist.
+ */
+async function startRun(deps, token, path, input) {
+    const hint = ' A run may have started all the same: look under Runs in Apify Console before you import this link again, '
+        + 'because a second run is paid again.';
+    let run;
+    try {
+        run = (await call(deps.request, token, 'POST', path, input)).data;
+    } catch (e) {
+        throw e && e.unsure ? aboutPaidRun(e.message + hint) : e;
+    }
+    if (!run || typeof run.id !== 'string' || !/^[A-Za-z0-9]+$/.test(run.id)) {
+        throw aboutPaidRun('Apify did not return a run.' + hint);
+    }
+    return run;
+}
+
+/** Reads something about a run that has started. Reading is free, so a failed connection or a 429 is tried again. */
+async function readAfterStart(deps, token, path, runId) {
+    for (let i = 1; ; i++) {
+        try {
+            return await call(deps.request, token, 'GET', path);
+        } catch (e) {
+            if (e && (e.unsure || e.busy) && i < READ_TRIES) {
+                await deps.sleep(READ_PAUSE_MS * i);
+                continue;
+            }
+            const why = e && e.busy ? 'Apify is receiving too many requests.' : e instanceof UserError ? e.message : 'The run could not be read.';
+            throw aboutPaidRun(why
+                + ' The run has started and may be charged (run ' + runId
+                + '). Its result is under Runs in Apify Console; importing the link again starts a second paid run.');
+        }
+    }
 }
 
 /**
@@ -189,25 +239,21 @@ async function fetchTranscript(deps, args) {
     const started = now();
 
     say('Starting the transcript run…');
-    const startPath = '/acts/' + ACTOR + '/runs?waitForFinish=' + WAIT_SECS
-        + '&maxTotalChargeUsd=' + settings.maxChargeUsd;
-    let run = (await call(deps.request, token, 'POST', startPath, buildInput(url, settings))).data;
-    if (!run || typeof run.id !== 'string' || !/^[A-Za-z0-9]+$/.test(run.id)) {
-        throw new UserError('Apify did not return a run.');
-    }
+    const startPath = '/acts/' + ACTOR + '/runs?maxTotalChargeUsd=' + settings.maxChargeUsd;
+    let run = await startRun(deps, token, startPath, buildInput(url, settings));
     const runId = run.id;
     const tell = typeof args.onRun === 'function' ? args.onRun : () => {};
     tell({ runId });
 
     while (UNFINISHED.has(run.status)) {
         if (now() - started > MAX_WAIT_MS) {
-            throw new UserError('Still running after ' + Math.round(MAX_WAIT_MS / 60000)
+            throw aboutPaidRun('Still running after ' + Math.round(MAX_WAIT_MS / 60000)
                 + ' minutes. The run goes on in your Apify account (run ' + runId
                 + '); its result is under Runs in Apify Console.');
         }
         say('Transcribing… ' + clock((now() - started) / 1000));
         await deps.sleep(POLL_PAUSE_MS);
-        run = (await call(deps.request, token, 'GET', '/actor-runs/' + runId + '?waitForFinish=' + WAIT_SECS)).data;
+        run = (await readAfterStart(deps, token, '/actor-runs/' + runId + '?waitForFinish=' + WAIT_SECS, runId)).data;
         if (!run) throw new UserError('Apify did not return the run.');
     }
     if (run.status !== 'SUCCEEDED') {
@@ -222,7 +268,7 @@ async function fetchTranscript(deps, args) {
     }
     tell({ runId, datasetId });
     say('Reading the transcript…');
-    const rows = await call(deps.request, token, 'GET', '/datasets/' + datasetId + '/items?clean=true&limit=10');
+    const rows = await readAfterStart(deps, token, '/datasets/' + datasetId + '/items?clean=true&limit=10', runId);
     return pickRow(rows);
 }
 
@@ -809,7 +855,8 @@ class VideoTranscriptImport extends obsidian.Plugin {
             const message = err instanceof UserError
                 ? err.message
                 : 'The transcript could not be added: ' + (err && err.message ? err.message : 'unknown error');
-            new obsidian.Notice(redact(message, token), 12000);
+            const keep = err instanceof UserError && err.keep === true;
+            new obsidian.Notice(redact(message, token) + (keep ? ' Click this message to close it.' : ''), keep ? 0 : 12000);
             return null;
         } finally {
             this.busy = false;

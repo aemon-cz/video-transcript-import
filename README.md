@@ -72,6 +72,8 @@ A transcript that has been paid for is not thrown away: if it cannot be written 
 
 A short video takes well under a minute; a long one without captions takes longer. The plugin waits up to 15 minutes. After that the run still finishes in your Apify account and its result is under **Runs** in Apify Console. One import runs at a time.
 
+If the connection fails while a run is being started, the plugin says so and does not start it again by itself. Look under **Runs** first: a second import of the same link is a second paid run.
+
 ## Settings
 
 | Setting | What it does |

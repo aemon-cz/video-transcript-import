@@ -1,7 +1,7 @@
 {
     "id": "video-transcript-import",
     "name": "Video Transcript Import",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "minAppVersion": "1.11.4",
     "description": "Turn a TikTok, Instagram, YouTube, X or Facebook video link into a note with its transcript and timestamps. Needs your own Apify account and token; each import is a paid run of an Actor.",
     "author": "Aemon",
