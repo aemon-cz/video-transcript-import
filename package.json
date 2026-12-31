@@ -1,0 +1,14 @@
+{
+    "name": "video-transcript-import",
+    "version": "0.1.0",
+    "private": true,
+    "description": "Community plugin: a video link becomes a note with its transcript.",
+    "license": "MIT",
+    "main": "main.js",
+    "scripts": {
+        "test": "node --test"
+    },
+    "engines": {
+        "node": ">=20"
+    }
+}
