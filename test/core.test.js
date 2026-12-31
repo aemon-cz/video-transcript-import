@@ -75,7 +75,7 @@ test('fetchTranscript: start, two polls, dataset; the row comes back', async () 
     assert.equal(s.calls.length, 4);
     assert.equal(s.calls[0].method, 'POST');
     assert.equal(s.calls[0].url,
-        'https://api.apify.com/v2/acts/aemon~video-to-text-for-ai/runs?waitForFinish=60&maxTotalChargeUsd=0.5');
+        'https://api.apify.com/v2/acts/aemon~video-to-text-for-ai/runs?maxTotalChargeUsd=0.5');
     assert.equal(s.calls[0].contentType, 'application/json');
     assert.deepEqual(JSON.parse(s.calls[0].body).urls, [okRow.url]);
     assert.equal(s.calls[1].url, 'https://api.apify.com/v2/actor-runs/RUN123abc?waitForFinish=60');
@@ -125,7 +125,7 @@ test('a network failure does not leak the transport error or the token', async (
     const s = script([{ fail: true }]);
     const err = await core.fetchTranscript(deps(s), { token: TOKEN, url: okRow.url, settings: {} }).catch((e) => e);
     assert.ok(err instanceof core.UserError);
-    assert.match(err.message, /Could not reach api\.apify\.com/);
+    assert.match(err.message, /connection to api\.apify\.com failed/);
     assert.equal(err.message.includes('Bearer'), false);
     assert.equal(err.message.includes(TOKEN), false);
 });
@@ -332,4 +332,62 @@ test('markerRemovalRange gives the note back as it was', () => {
     assert.equal(cut('abc\n' + m, false), 'abc\n'); // no line break after it any more
     assert.equal(core.markerRemovalRange('none', m, false).count, 0);
     assert.equal(core.markerRemovalRange(m + '\n' + m, m, false).count, 2);
+});
+
+const go = (s) => core.fetchTranscript(deps(s), { token: TOKEN, url: okRow.url, settings: {} }).catch((e) => e);
+
+test('the paid start is sent once and names the possible run when the answer is lost', async () => {
+    for (const lost of [{ fail: true }, { status: 502, json: {} }, { status: 408, json: {} }, { status: 201, json: { data: {} } }]) {
+        const s = script([lost]);
+        const err = await go(s);
+        assert.ok(err instanceof core.UserError);
+        assert.match(err.message, /A run may have started all the same: look under Runs in Apify Console/);
+        assert.equal(s.calls.length, 1);
+        assert.equal(s.calls[0].url.includes('waitForFinish'), false);
+    }
+});
+
+test('a clear refusal of the start does not speak of a possible run', async () => {
+    for (const status of [401, 402, 403, 404, 429]) {
+        const err = await go(script([{ status, json: {} }]));
+        assert.ok(err instanceof core.UserError);
+        assert.equal(/may have started/.test(err.message), false, String(status));
+    }
+});
+
+test('a lost connection after the start is read again and no second run is started', async () => {
+    const s = script([{ status: 201, json: run('RUNNING') }, { fail: true }, { status: 503, json: {} },
+        { status: 429, json: {} }, { status: 200, json: run('SUCCEEDED') }, { fail: true }, { status: 200, json: [okRow] }]);
+    const row = await go(s);
+    assert.equal(row.text, okRow.text);
+    assert.equal(s.calls.filter((c) => c.method === 'POST').length, 1);
+    assert.equal(s.calls.length, 7);
+});
+
+test('when reading never works, the message names the run and warns about a second payment', async () => {
+    const s = script([{ status: 201, json: run('RUNNING') }, { fail: true }, { fail: true }, { fail: true },
+        { fail: true }, { fail: true }]);
+    const err = await go(s);
+    assert.ok(err instanceof core.UserError);
+    assert.match(err.message, /run RUN123abc/);
+    assert.match(err.message, /second paid run/);
+    assert.equal(s.calls.length, 6);
+    assert.equal(s.calls.filter((c) => c.method === 'POST').length, 1);
+});
+
+test('a clear refusal after the start is not read again, and the message still names the run', async () => {
+    for (const status of [401, 403, 404]) {
+        const s = script([{ status: 201, json: run('RUNNING') }, { status, json: {} }]);
+        const err = await go(s);
+        assert.match(err.message, /run RUN123abc/, String(status));
+        assert.equal(s.calls.length, 2, String(status));
+    }
+});
+
+test('too many requests after the start: five reads, and no advice to import again', async () => {
+    const s = script([{ status: 201, json: run('RUNNING') }, ...Array(5).fill({ status: 429, json: {} })]);
+    const err = await go(s);
+    assert.match(err.message, /too many requests\. The run has started/);
+    assert.equal(/Try again/.test(err.message), false);
+    assert.equal(s.calls.length, 6);
 });

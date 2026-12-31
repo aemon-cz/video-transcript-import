@@ -649,3 +649,22 @@ test('the source has no logging, no fetch, no HTML injection, no other host, no 
     for (const must of ['https://apify.com/aemon/video-to-text-for-ai/pricing', 'Payment is required', 'An account is required',
         'Network use', 'api.apify.com']) assert.ok(readme.includes(must), must);
 });
+
+test('a warning about a run that may cost money stays until it is clicked; other errors close by themselves', async () => {
+    const cases = [
+        [[{ status: 502, json: {} }], /may have started/, 0],
+        [[{ status: 201, json: run('RUNNING') }, { status: 401, json: {} }], /run RUN123abc/, 0],
+        [[{ status: 402, json: {} }], /billing/, 12000],
+        [[{ status: 201, json: run('FAILED') }], /status FAILED/, 12000],
+    ];
+    for (const [steps, pattern, timeout] of cases) {
+        const plugin = await loaded(fakeApp({ 'apify-token': TOKEN }));
+        answers(steps);
+        assert.equal(await plugin.run('note', okRow.url, null), null);
+        const last = stub.__notices.at(-1);
+        assert.match(last.messages[0], pattern);
+        assert.equal(last.timeout, timeout, String(pattern));
+        assert.equal(/Click this message to close it/.test(last.messages[0]), timeout === 0, String(pattern));
+        assert.equal(last.messages[0].includes(TOKEN), false);
+    }
+});
