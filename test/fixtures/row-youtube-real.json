@@ -1,0 +1,108 @@
+{
+    "status": "ok",
+    "url": "https://www.youtube.com/watch?v=nHBuVbGkmBY",
+    "inputUrl": "https://www.youtube.com/watch?v=nHBuVbGkmBY",
+    "platform": "youtube",
+    "videoId": "nHBuVbGkmBY",
+    "title": "NASA's DART Mission to an Asteroid (Official Mission Trailer)",
+    "caption": "On Sept. 26, 2022, NASA's Double Asteroid Redirection Test (DART) spacecraft will intentionally crash into a small asteroid, Dimorphos, in a first-ever test of planetary defense, should we ever need it. The #DARTMission's target asteroid is NOT a threat to Earth before, during or after the impact event.\n\nFor more, visit: https://www.nasa.gov/dart\n\nCredit: NASA\nProducers: Scott Bednar & Jessie Wilde\nEditor: Matt Schara\nVoice Actor: Paul Leon",
+    "author": "NASA",
+    "authorId": "@NASA",
+    "authorUrl": "https://www.youtube.com/@NASA",
+    "publishedAt": "2022-09-26T15:57:16.000Z",
+    "durationSec": 56,
+    "views": 718444,
+    "likes": 11056,
+    "comments": null,
+    "shares": null,
+    "saves": null,
+    "hashtags": [
+        "DARTMission"
+    ],
+    "music": null,
+    "thumbnail": "https://i.ytimg.com/vi_webp/nHBuVbGkmBY/maxresdefault.webp",
+    "language": "en",
+    "transcriptSource": "captions",
+    "hasSpeech": true,
+    "text": "In a galaxy where asteroids have pummeled planets for billions of years, now one planet strikes back. For the first time in our planet's history, NASA will test an asteroid deflection technique. It's the first planetary defense method of its kind. NASA's Double Asteroid Redirection Test test will intentionally ram itself into an asteroid and alter its orbit forever. At the crossroads of science fiction and reality, DART is part of our plan to defend planet Earth against potential future impacts. The test to protect the future of our planet takes place today. DART. Double Asteroid Redirection Test.",
+    "hookText": "In a galaxy where asteroids have pummeled planets for billions of years,",
+    "wordCount": 98,
+    "segments": [
+        {
+            "start": 0.96,
+            "end": 5.36,
+            "text": "In a galaxy where asteroids have"
+        },
+        {
+            "start": 0.96,
+            "end": 5.36,
+            "text": "pummeled planets for billions of years,"
+        },
+        {
+            "start": 5.58,
+            "end": 8.81,
+            "text": "now one planet strikes back."
+        },
+        {
+            "start": 9.67,
+            "end": 12.53,
+            "text": "For the first time in our planet's history,"
+        },
+        {
+            "start": 12.53,
+            "end": 15.6,
+            "text": "NASA will test an asteroid deflection technique."
+        },
+        {
+            "start": 16.44,
+            "end": 20.69,
+            "text": "It's the first planetary defense method of"
+        },
+        {
+            "start": 16.44,
+            "end": 20.69,
+            "text": "its kind."
+        },
+        {
+            "start": 22.38,
+            "end": 27.49,
+            "text": "NASA's Double Asteroid Redirection Test test will intentionally ram itself into an asteroid"
+        },
+        {
+            "start": 28.18,
+            "end": 30.55,
+            "text": "and alter its orbit forever."
+        },
+        {
+            "start": 32.76,
+            "end": 36.18,
+            "text": "At the crossroads of science fiction and reality,"
+        },
+        {
+            "start": 36.18,
+            "end": 41.16,
+            "text": "DART is part of our plan to defend planet"
+        },
+        {
+            "start": 36.18,
+            "end": 41.16,
+            "text": "Earth against potential future impacts."
+        },
+        {
+            "start": 42.12,
+            "end": 47.86,
+            "text": "The test to protect the future"
+        },
+        {
+            "start": 42.12,
+            "end": 47.86,
+            "text": "of our planet takes place today."
+        },
+        {
+            "start": 50.31,
+            "end": 54.84,
+            "text": "DART. Double Asteroid Redirection Test."
+        }
+    ],
+    "processedAt": "2026-12-31T17:41:16.188Z"
+}

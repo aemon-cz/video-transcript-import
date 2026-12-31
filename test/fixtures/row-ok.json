@@ -1,0 +1,25 @@
+{
+    "status": "ok",
+    "url": "https://www.tiktok.com/@creator/video/1234567890123456789",
+    "platform": "tiktok",
+    "videoId": "1234567890123456789",
+    "title": "3 tips for better sleep",
+    "caption": "Save this for tonight #sleep",
+    "author": "creator",
+    "authorUrl": "https://www.tiktok.com/@creator",
+    "publishedAt": "2026-11-10T18:22:05.000Z",
+    "durationSec": 47,
+    "language": "en",
+    "transcriptSource": "whisper",
+    "hasSpeech": true,
+    "text": "Here are three things I changed to finally sleep better. First, no screens for an hour before bed. Second, I keep the bedroom cool [around 18 degrees]. Third, I get up at the same time every day, even at the weekend. Try #one of them tonight.",
+    "wordCount": 132,
+    "segments": [
+        { "start": 0.0, "end": 3.2, "text": "Here are three things I changed to finally sleep better." },
+        { "start": 3.2, "end": 6.9, "text": "First, no screens for an hour before bed." },
+        { "start": 6.9, "end": 11.4, "text": "Second, I keep the bedroom cool [around 18 degrees]." },
+        { "start": 11.4, "end": 17.0, "text": "Third, I get up at the same time every day, even at the weekend." },
+        { "start": 17.0, "end": 19.5, "text": "Try #one of them tonight." }
+    ],
+    "onScreenText": ["3 TIPS FOR BETTER SLEEP", "No screens 1 hour before bed"]
+}
