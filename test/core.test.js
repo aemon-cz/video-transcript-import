@@ -247,6 +247,15 @@ test('a real YouTube row (run mBhRK5LQpgo4W0Pdn, 31 Dec 2026): body and properti
     assert.equal(core.noteTitle(row), "NASA's DART Mission to an Asteroid (Official Mission Trailer)");
 });
 
+test('the README example is what the plugin writes for a real Instagram row (run XVR2S5mlfVzHveHE0, 1 Jan 2027)', () => {
+    const row = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'row-instagram-real.json'), 'utf8'));
+    const readme = fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8').replace(/\r\n/g, '\n');
+    const shown = core.buildBody(row, core.DEFAULT_SETTINGS).split(/\n\n/).filter((x) => /^\*\*0:(24|39)\*\* /.test(x));
+    assert.equal(shown.length, 2);
+    for (const part of shown) assert.ok(readme.includes(part), part.slice(0, 40));
+    for (const [key, value] of Object.entries(core.noteProperties(row))) assert.ok(readme.includes(`\n${key}: ${value}\n`), key);
+});
+
 test('a real TikTok row without speech (run ZxPUMhZWY89MkvRem, 31 Dec 2026) is reported, not turned into an empty note', () => {
     const row = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'row-tiktok-silent-real.json'), 'utf8'));
     assert.equal(row.status, 'ok');
