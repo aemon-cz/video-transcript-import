@@ -15,29 +15,33 @@ If you only need YouTube videos that already have captions, there are free plugi
 
 ## What you get
 
-A new note (or text at the cursor). This one is NASA's trailer for the DART mission, transcribed on 31 December 2026:
+A new note (or text at the cursor). This one is a NASA Reel without subtitles, transcribed from its audio on 1 January 2027; the first paragraph is left out here:
 
 ```markdown
 ---
-source: https://www.youtube.com/watch?v=nHBuVbGkmBY
-platform: youtube
+source: https://www.instagram.com/p/Dhk-vfAMfJD/
+platform: instagram
 author: NASA
-title: NASA's DART Mission to an Asteroid (Official Mission Trailer)
+title: Video by nasa
 language: en
-published: 2022-09-26
-duration: 0:56
-words: 98
+published: 2026-12-30
+duration: 1:32
+words: 260
 ---
-[Open the video](<https://www.youtube.com/watch?v=nHBuVbGkmBY>)
+[Open the video](<https://www.instagram.com/p/Dhk-vfAMfJD/>)
 
 ## Transcript
 
-[0:00](<https://www.youtube.com/watch?v=nHBuVbGkmBY&t=0>) In a galaxy where asteroids have pummeled planets for billions of years, now one planet strikes back. For the first time in our planet's history, NASA will test an asteroid deflection technique. It's the first planetary defense method of its kind.
+…
 
-[0:22](<https://www.youtube.com/watch?v=nHBuVbGkmBY&t=22>) NASA's Double Asteroid Redirection Test test will intentionally ram itself into an asteroid and alter its orbit forever. …
+**0:24** In 2027, Artemis 3 will bring together three of the world's most powerful rockets, paving the way for America's return to the moon in 2028. Our people built the quick disconnects in the space here for Artemis 3. They helped repair launch pads.
+
+**0:39** They've worked alongside industry to give our first moon-based missions every opportunity for success. Roman is about to begin her first full year of science, and on deck we have NeoSurveyor, Dragonfly, Rosalind Franklin, Viper, Skyfall, Moonfall, Promise, and more.
+
+…
 ```
 
-Video and words: NASA. Short caption lines are joined into paragraphs. On YouTube each time is a link to that moment; on other sites it is plain text. The repeated "Test test" is in the video's own captions: the plugin does not correct the text.
+Video and words: NASA. Short lines are joined into paragraphs. On YouTube each time is a link to that moment; on other sites it is plain text. Speech recognition can mishear a word: the plugin does not correct the text.
 
 ## Set up
 
@@ -111,7 +115,7 @@ One file, `main.js`, plain JavaScript, no build step and no dependencies; what i
 node --test
 ```
 
-71 tests (Node 20 or newer). They run the code against a stand-in for the app and for the Apify API, so they need no account and cost nothing. Two of the rows they use come from real runs of the Actor (the NASA trailer above, and a NASA TikTok without speech). They check, among other things, that the token appears only in the request header and never in settings, notes, notices or console output, that existing notes are never overwritten, and that the marker is found again after the note was edited, closed or renamed.
+79 tests (Node 20 or newer). They run the code against a stand-in for the app and for the Apify API, so they need no account and cost nothing. Three of the rows they use come from real runs of the Actor (the NASA Reel above, a NASA video on YouTube, and a NASA TikTok without speech). They check, among other things, that the token appears only in the request header and never in settings, notes, notices or console output, that existing notes are never overwritten, and that the marker is found again after the note was edited, closed or renamed.
 
 ## Licence
 
