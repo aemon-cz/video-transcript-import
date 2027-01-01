@@ -1,0 +1,107 @@
+{
+  "status": "ok",
+  "url": "https://www.instagram.com/p/Dhk-vfAMfJD/",
+  "inputUrl": "https://www.instagram.com/p/Dhk-vfAMfJD/",
+  "platform": "instagram",
+  "videoId": "Dhk-vfAMfJD",
+  "title": "Video by nasa",
+  "caption": "This year was big for exploration and discovery, and we’re keeping that momentum.\n\nFrom Artemis III, which will test two commercial lunar landers, to science missions on and off our planet, see what we have planned for 2027 and beyond.\n\n#NASA #Artemis #2027Goals",
+  "author": "NASA",
+  "authorUrl": null,
+  "publishedAt": "2026-12-30T15:32:40.000Z",
+  "durationSec": 92,
+  "hashtags": [
+    "NASA",
+    "Artemis",
+    "2027Goals"
+  ],
+  "language": "en",
+  "transcriptSource": "whisper",
+  "hasSpeech": true,
+  "text": "The president gave us the mission, Congress gave us its support, and in 2026, we showed humanity what we can accomplish when NASA is back in the driver's seat. We rebuilt our workforce, fired up our machine shops, and delivered the outcomes the world has been waiting for with missions like Artemis II, Crew-12, and Crew-13, to the International Space Station, X-59, and the Nancy Grace Roman Telescope, and we have only just begun. In 2027, Artemis 3 will bring together three of the world's most powerful rockets, paving the way for America's return to the moon in 2028. Our people built the quick disconnects in the space here for Artemis 3. They helped repair launch pads. They've worked alongside industry to give our first moon-based missions every opportunity for success. Roman is about to begin her first full year of science, and on deck we have NeoSurveyor, Dragonfly, Rosalind Franklin, Viper, Skyfall, Moonfall, Promise, and more. We have a whole new generation of science missions that are preparing to unlock the mysteries of the universe. Back in the atmosphere, we're rebuilding our X-Plane portfolio. And it will not be long before NASA is once again flying as high and as fast as we did in decades past. And then we're going even higher and faster. NASA's 2026 to 2030 strategic plan lays out the roadmap for the next golden age of exploration and discovery and how we intend to achieve it. We have much to accomplish and we choose to do it all because that's what great nations do.",
+  "hookText": "The president gave us the mission, Congress gave us its support, and in 2026, we showed humanity what we can accomplish when NASA is back in the driver's seat.",
+  "wordCount": 260,
+  "segments": [
+    {
+      "start": 0,
+      "end": 8.76,
+      "text": "The president gave us the mission, Congress gave us its support, and in 2026, we showed humanity what we can accomplish when NASA is back in the driver's seat."
+    },
+    {
+      "start": 9.04,
+      "end": 17.8,
+      "text": "We rebuilt our workforce, fired up our machine shops, and delivered the outcomes the world has been waiting for with missions like Artemis II, Crew-12, and Crew-13,"
+    },
+    {
+      "start": 18.18,
+      "end": 24.52,
+      "text": "to the International Space Station, X-59, and the Nancy Grace Roman Telescope, and we have only just begun."
+    },
+    {
+      "start": 24.52,
+      "end": 29.5,
+      "text": "In 2027, Artemis 3 will bring together three of the world's most powerful rockets,"
+    },
+    {
+      "start": 29.84,
+      "end": 33.26,
+      "text": "paving the way for America's return to the moon in 2028."
+    },
+    {
+      "start": 33.98,
+      "end": 37.12,
+      "text": "Our people built the quick disconnects in the space here for Artemis 3."
+    },
+    {
+      "start": 37.22,
+      "end": 38.66,
+      "text": "They helped repair launch pads."
+    },
+    {
+      "start": 39,
+      "end": 43.72,
+      "text": "They've worked alongside industry to give our first moon-based missions every opportunity for success."
+    },
+    {
+      "start": 44.28,
+      "end": 46.92,
+      "text": "Roman is about to begin her first full year of science,"
+    },
+    {
+      "start": 47.02,
+      "end": 53.48,
+      "text": "and on deck we have NeoSurveyor, Dragonfly, Rosalind Franklin, Viper, Skyfall, Moonfall, Promise, and more."
+    },
+    {
+      "start": 53.48,
+      "end": 58.16,
+      "text": "We have a whole new generation of science missions that are preparing to unlock the mysteries of the universe."
+    },
+    {
+      "start": 58.6,
+      "end": 61.98,
+      "text": "Back in the atmosphere, we're rebuilding our X-Plane portfolio."
+    },
+    {
+      "start": 62.34,
+      "end": 67.56,
+      "text": "And it will not be long before NASA is once again flying as high and as fast as we did in decades past."
+    },
+    {
+      "start": 67.62,
+      "end": 69.24,
+      "text": "And then we're going even higher and faster."
+    },
+    {
+      "start": 70.2,
+      "end": 79.46,
+      "text": "NASA's 2026 to 2030 strategic plan lays out the roadmap for the next golden age of exploration and discovery and how we intend to achieve it."
+    },
+    {
+      "start": 79.46,
+      "end": 84.94,
+      "text": "We have much to accomplish and we choose to do it all because that's what great nations do."
+    }
+  ],
+  "processedAt": "2027-01-01T03:17:07.171Z"
+}
